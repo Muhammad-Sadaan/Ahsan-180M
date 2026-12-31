@@ -1,0 +1,72 @@
+{
+  "model": {
+    "name": "Ahsan-180M",
+    "architecture": "decoder-only transformer (Llama-style)",
+    "params_total": 179678720,
+    "params_transformer_core": 128215552,
+    "params_tied_embeddings": 51463168,
+    "vocab_size": 50257,
+    "tokenizer": "gpt2_bpe_tiktoken",
+    "eot_token_id": 50256,
+    "d_model": 1024,
+    "n_layers": 12,
+    "n_heads": 16,
+    "n_kv_heads": 4,
+    "head_dim": 64,
+    "mlp_hidden": 2624,
+    "mlp_activation": "swiglu",
+    "norm": "rmsnorm",
+    "qk_norm": true,
+    "rope_theta": 10000.0,
+    "seq_len": 1024,
+    "tie_embeddings": true
+  },
+  "data": {
+    "streaming": true,
+    "mix_by": "token-weighted fair queue",
+    "sources": [
+      {"name": "fineweb_edu", "path": "HuggingFaceFW/fineweb-edu", "config": "sample-10BT", "field": "text", "weight": 0.62},
+      {"name": "cosmopedia", "path": "HuggingFaceTB/smollm-corpus", "config": "cosmopedia-v2", "field": "text", "weight": 0.18},
+      {"name": "wikipedia", "path": "wikimedia/wikipedia", "config": "20231101.en", "field": "text", "weight": 0.05},
+      {"name": "python", "path": "codeparrot/codeparrot-clean", "config": null, "field": "content", "weight": 0.10},
+      {"name": "finemath", "path": "HuggingFaceTB/finemath", "config": "finemath-4plus", "field": "text", "weight": 0.05}
+    ],
+    "validation_docs_per_source_reserved": 200,
+    "validation_tokens": 32769,
+    "max_chars_per_doc": 100000
+  },
+  "optimization": {
+    "target_tokens": 2000000000,
+    "optimizer_steps": 30518,
+    "batch_size_micro_global": 8,
+    "grad_accum": 8,
+    "seq_len": 1024,
+    "tokens_per_step_nominal": 65536,
+    "tokens_per_step_actual": 65544,
+    "optimizer": "AdamW",
+    "lr": 0.0006,
+    "betas": [0.9, 0.95],
+    "weight_decay": 0.1,
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "warmup_steps": 500,
+    "lr_schedule": "linear warmup + cosine to 10% of peak",
+    "min_lr": 6e-05,
+    "precision": "fp16_autocast_gradscaler",
+    "parallelism": "nn.DataParallel 2x Tesla T4",
+    "time_budget_minutes_per_session": 690,
+    "eval_interval_steps": 500,
+    "checkpoint_interval_steps": 500,
+    "snapshot_interval_steps": 5000,
+    "log_interval_steps": 20
+  },
+  "session1": {
+    "steps_completed": 8087,
+    "tokens_seen": 530054328,
+    "wall_time_minutes": 690.1,
+    "avg_tokens_per_sec": 12802,
+    "stop_reason": "time_budget_690min",
+    "final_val_loss_step_8000": 2.2335739135742188,
+    "final_val_ppl_step_8000": 9.333162460857327
+  }
+}

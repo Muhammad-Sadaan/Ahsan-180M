@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Ahsan-180M, please cite this work."
+title: "Ahsan-180M: A Free-T4-Reproducible Open Small Language Model"
+authors:
+  - family-names: Sadaan
+    given-names: Muhammad
+    alias: Muhammad-Sadaan
+year: 2026
+version: "0.1.0-wip"
+repository-code: "https://github.com/Muhammad-Sadaan/Ahsan-180M"
+url: "https://www.kaggle.com/code/sadaan1234/ahsan-180m-pretraining"
+license: Apache-2.0
+keywords:
+  - language-model
+  - small-language-model
+  - pretraining
+  - reproducibility
+  - kaggle
+  - tesla-t4

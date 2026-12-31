@@ -1,0 +1,25 @@
+# Model checkpoints and large binaries
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.kaggle-partial
+
+# Data / caches
+data/
+snapshots/
+checkpoints/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.cache/
+wandb/
+runs/
+
+# OS / editors
+.DS_Store
+*.swp
+.vscode/
+.idea/

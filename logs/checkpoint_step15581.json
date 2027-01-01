@@ -1,0 +1,21 @@
+{
+  "model_cfg": {
+    "vocab_size": 50257,
+    "d_model": 1024,
+    "n_layers": 12,
+    "n_heads": 16,
+    "n_kv_heads": 4,
+    "head_dim": 64,
+    "mlp_hidden": 2624,
+    "seq_len": 1024,
+    "rope_theta": 10000.0,
+    "tie_embeddings": true
+  },
+  "step": 15581,
+  "tokens_seen": 1021241064,
+  "val_loss": 2.028069496154785,
+  "tokenizer": "gpt2",
+  "run_mode": "full",
+  "reason": "time_budget_690min",
+  "saved_at": "2027-01-01 03:37:19"
+}

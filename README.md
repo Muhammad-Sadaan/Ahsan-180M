@@ -2,7 +2,7 @@
 
 **An open, reproducible ~180M-parameter English language model trained from scratch on free Kaggle 2×T4 GPUs.**
 
-> **Status: pretraining in progress.** Session 1 completed 8,087 optimizer steps (**530.05M / 2.0B tokens**, 26.5%) and saved a resumable checkpoint. Session 2 is currently continuing from step 8087. Instruction tuning is planned next. See [Current status](#current-status).
+> **Status: pretraining in progress.** Sessions 1 and 2 are complete (**15,581 / 30,518 steps**, **1.021B / 2.0B tokens — 51.1%**). Session 3 (`ahsan-180m-resume-2`) is currently continuing from step 15581. Instruction tuning is planned next. See [Current status](#current-status).
 
 ---
 
@@ -89,7 +89,7 @@ Session-to-session resume is built in: the checkpoint stores model weights, opti
 
 ## Current status
 
-**As of 31 December 2026**
+**As of 1 January 2027**
 
 ### Session 1 — COMPLETE (time budget reached)
 
@@ -105,11 +105,28 @@ Session-to-session resume is built in: the checkpoint stores model weights, opti
 
 Artifacts saved on Kaggle: `checkpoint_latest.pt` (2.16 GB), `checkpoint_latest.json`, `train.jsonl`, `snapshots/ahsan_step_05000.pt`.
 
-### Session 2 — RUNNING
+### Session 2 — COMPLETE (time budget reached)
 
-Resumed from step **8087** / 530,054,328 tokens in kernel `sadaan1234/ahsan-180m-resume` on 2×T4. See the Kaggle notebook link below for live status.
+| Metric | Value |
+|---|---:|
+| Steps this session | **7,494** |
+| Total steps | **15,581 / 30,518 (51.1%)** |
+| Tokens this session | **491,186,736** |
+| Total tokens processed | **1,021,241,064 / 2,000,000,000 (51.1%)** |
+| Wall time | 690.1 min (11.5 h budget) |
+| Avg throughput | 11,863 tok/s |
+| Final validation loss (step 15500) | **2.0281** |
+| Final validation ppl | **7.6** |
+| Best val loss this session | 2.0142 (step 15000, ppl 7.49) |
+| Stop reason | `time_budget_690min` |
 
-### Validation curve (session 1)
+Artifacts saved on Kaggle: `checkpoint_latest.pt` (step 15581), `checkpoint_latest.json`, `train.jsonl`, `snapshots/ahsan_step_10000.pt`, `snapshots/ahsan_step_15000.pt`.
+
+### Session 3 — RUNNING
+
+Resumed from step **15581** / 1,021,241,064 tokens in kernel `sadaan1234/ahsan-180m-resume-2` on 2×T4.
+
+### Validation curve
 
 | Step | Val loss | Val ppl |
 |---:|---:|---:|
@@ -128,7 +145,22 @@ Resumed from step **8087** / 530,054,328 tokens in kernel `sadaan1234/ahsan-180m
 | 6500 | 2.2913 | 9.9 |
 | 7000 | 2.3080 | 10.1 |
 | 7500 | 2.2766 | 9.7 |
-| 8000 | **2.2336** | **9.3** |
+| 8000 | 2.2336 | 9.3 |
+| 8500 | 2.1953 | 9.0 |
+| 9000 | 2.1578 | 8.7 |
+| 9500 | 2.1599 | 8.7 |
+| 10000 | 2.1404 | 8.5 |
+| 10500 | 2.1414 | 8.5 |
+| 11000 | 2.1401 | 8.5 |
+| 11500 | 2.1020 | 8.2 |
+| 12000 | 2.0849 | 8.0 |
+| 12500 | 2.0742 | 8.0 |
+| 13000 | 2.0371 | 7.7 |
+| 13500 | 2.0497 | 7.8 |
+| 14000 | 2.0475 | 7.8 |
+| 14500 | 2.0222 | 7.6 |
+| 15000 | **2.0142** | 7.5 |
+| 15500 | 2.0281 | 7.6 |
 
 Smoke sample at step 8087 (`temperature=0.8, top_k=50`, not cherry-picked):
 
@@ -206,7 +238,8 @@ The full plan is in [`docs/instruction_tuning_plan.md`](docs/instruction_tuning_
 
 - [x] Pretraining pipeline (streaming mix, model, DP 2×T4, checkpoints, resume, snapshots)
 - [x] Session 1: 530.05M tokens, val ppl 9.33
-- [ ] Complete 2.0B-token pretraining (resume sessions)
+- [x] Session 2: 1.021B tokens total, val ppl 7.6
+- [ ] Complete 2.0B-token pretraining (session 3 running; final session after quota reset)
 - [ ] Release base weights (final + intermediate snapshots)
 - [ ] SFT / instruction tuning + evaluation
 - [ ] Optional ORPO/DPO or math-focused TART fine-tune

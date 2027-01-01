@@ -25,11 +25,41 @@
     "streaming": true,
     "mix_by": "token-weighted fair queue",
     "sources": [
-      {"name": "fineweb_edu", "path": "HuggingFaceFW/fineweb-edu", "config": "sample-10BT", "field": "text", "weight": 0.62},
-      {"name": "cosmopedia", "path": "HuggingFaceTB/smollm-corpus", "config": "cosmopedia-v2", "field": "text", "weight": 0.18},
-      {"name": "wikipedia", "path": "wikimedia/wikipedia", "config": "20231101.en", "field": "text", "weight": 0.05},
-      {"name": "python", "path": "codeparrot/codeparrot-clean", "config": null, "field": "content", "weight": 0.10},
-      {"name": "finemath", "path": "HuggingFaceTB/finemath", "config": "finemath-4plus", "field": "text", "weight": 0.05}
+      {
+        "name": "fineweb_edu",
+        "path": "HuggingFaceFW/fineweb-edu",
+        "config": "sample-10BT",
+        "field": "text",
+        "weight": 0.62
+      },
+      {
+        "name": "cosmopedia",
+        "path": "HuggingFaceTB/smollm-corpus",
+        "config": "cosmopedia-v2",
+        "field": "text",
+        "weight": 0.18
+      },
+      {
+        "name": "wikipedia",
+        "path": "wikimedia/wikipedia",
+        "config": "20231101.en",
+        "field": "text",
+        "weight": 0.05
+      },
+      {
+        "name": "python",
+        "path": "codeparrot/codeparrot-clean",
+        "config": null,
+        "field": "content",
+        "weight": 0.1
+      },
+      {
+        "name": "finemath",
+        "path": "HuggingFaceTB/finemath",
+        "config": "finemath-4plus",
+        "field": "text",
+        "weight": 0.05
+      }
     ],
     "validation_docs_per_source_reserved": 200,
     "validation_tokens": 32769,
@@ -45,7 +75,10 @@
     "tokens_per_step_actual": 65544,
     "optimizer": "AdamW",
     "lr": 0.0006,
-    "betas": [0.9, 0.95],
+    "betas": [
+      0.9,
+      0.95
+    ],
     "weight_decay": 0.1,
     "eps": 1e-08,
     "grad_clip": 1.0,
@@ -68,5 +101,17 @@
     "stop_reason": "time_budget_690min",
     "final_val_loss_step_8000": 2.2335739135742188,
     "final_val_ppl_step_8000": 9.333162460857327
+  },
+  "session2": {
+    "steps_completed": 15581,
+    "steps_this_session": 7494,
+    "tokens_seen": 1021241064,
+    "tokens_this_session": 491186736,
+    "wall_time_minutes": 690.1,
+    "avg_tokens_per_sec": 11863,
+    "stop_reason": "time_budget_690min",
+    "final_val_loss_step_15500": 2.028069496154785,
+    "final_val_ppl_step_15500": 7.6,
+    "best_val_loss_session": 2.0141828060150146
   }
 }
